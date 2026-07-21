@@ -16,7 +16,7 @@ target_include_directories(
   INTERFACE $<BUILD_INTERFACE:${${PROJECT_NAME}_SOURCE_DIR}/include>
             $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
-target_compile_features(${PROJECT_NAME}_cpu INTERFACE cxx_std_14)
+target_compile_features(${PROJECT_NAME}_cpu INTERFACE cxx_std_17)
 
 include(GNUInstallDirs)
 
@@ -35,7 +35,7 @@ if(${CUDAToolkit_FOUND})
     INTERFACE $<BUILD_INTERFACE:${${PROJECT_NAME}_SOURCE_DIR}/include>
               $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
-  target_compile_features(${PROJECT_NAME} INTERFACE cxx_std_14)
+  target_compile_features(${PROJECT_NAME} INTERFACE cxx_std_17)
 
   if(OpenMP_CXX_FOUND)
     target_link_libraries(${PROJECT_NAME} INTERFACE OpenMP::OpenMP_CXX CUDA::cudart)
